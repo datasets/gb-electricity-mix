@@ -1,0 +1,347 @@
+{
+  "name": "gb-electricity-mix",
+  "title": "Great Britain Electricity Generation Mix, Daily since 2009",
+  "description": "Coal made 42% of Great Britain's electricity in 2012 and none in 2025; wind, at 30%, has overtaken gas (27%) since 2024, and the carbon intensity of the grid has fallen from about 460 grams of CO2 per kilowatt hour in 2009 to 130. Daily and annual electricity by source for Great Britain since 2009, from the National Energy System Operator (NESO), updated weekly.",
+  "status": "monitored",
+  "version": "2026.12.0",
+  "keywords": [
+    "GB electricity generation mix",
+    "UK electricity by source",
+    "coal phase-out Britain",
+    "wind power UK share",
+    "grid carbon intensity",
+    "NESO",
+    "National Grid ESO",
+    "Great Britain energy mix",
+    "electricity generation daily",
+    "UK renewables share"
+  ],
+  "licenses": [
+    {
+      "name": "other-at",
+      "title": "NESO Open Data Licence (modelled on the Open Government Licence): free to copy, adapt and use commercially; you must acknowledge NESO with the statement 'Supported by National Energy SO Open Data'.",
+      "path": "https://www.neso.energy/data-portal/ngeso-open-licence"
+    }
+  ],
+  "sources": [
+    {
+      "title": "National Energy System Operator (NESO), Historic GB Generation Mix (half-hourly, CSV)",
+      "path": "https://api.neso.energy/dataset/88313ae5-94e4-4ddc-a790-593554d8c6b9/resource/f93d1835-75bc-43e5-84ad-12472b180a98/download/df_fuel_ckan.csv"
+    },
+    {
+      "title": "NESO Data Portal, Historic generation mix",
+      "path": "https://www.neso.energy/data-portal/historic-generation-mix"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "weekly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 21,
+    "gate": {
+      "resources": {
+        "daily": {
+          "key": [
+            "date"
+          ],
+          "minRows": 6500
+        },
+        "annual": {
+          "key": [
+            "year"
+          ],
+          "minRows": 17
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "name": "annual",
+      "path": "data/annual.csv",
+      "title": "Electricity by source and shares, by year",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year (complete years only)."
+          },
+          {
+            "name": "gas_twh",
+            "type": "number",
+            "description": "Electricity from gas, terawatt hours."
+          },
+          {
+            "name": "coal_twh",
+            "type": "number",
+            "description": "Electricity from coal, terawatt hours."
+          },
+          {
+            "name": "nuclear_twh",
+            "type": "number",
+            "description": "Electricity from nuclear, terawatt hours."
+          },
+          {
+            "name": "wind_twh",
+            "type": "number",
+            "description": "Electricity from wind farms connected to the transmission network, terawatt hours."
+          },
+          {
+            "name": "wind_embedded_twh",
+            "type": "number",
+            "description": "Electricity from wind farms on local distribution networks (NESO estimate), terawatt hours."
+          },
+          {
+            "name": "hydro_twh",
+            "type": "number",
+            "description": "Electricity from hydro, terawatt hours."
+          },
+          {
+            "name": "imports_twh",
+            "type": "number",
+            "description": "Electricity from net imports through interconnectors, terawatt hours."
+          },
+          {
+            "name": "biomass_twh",
+            "type": "number",
+            "description": "Electricity from biomass (reported separately from November 2017; before then it is in other), terawatt hours."
+          },
+          {
+            "name": "other_twh",
+            "type": "number",
+            "description": "Electricity from other sources, including transmission-connected solar farms, batteries and, before November 2017, biomass, terawatt hours."
+          },
+          {
+            "name": "solar_twh",
+            "type": "number",
+            "description": "Electricity from small-scale solar on local networks (NESO estimate), terawatt hours."
+          },
+          {
+            "name": "storage_twh",
+            "type": "number",
+            "description": "Electricity from pumped storage, net, terawatt hours."
+          },
+          {
+            "name": "total_twh",
+            "type": "number",
+            "description": "Total electricity supplied, including imports, terawatt hours."
+          },
+          {
+            "name": "gas_share",
+            "type": "number",
+            "description": "Share of total electricity from gas, percent."
+          },
+          {
+            "name": "coal_share",
+            "type": "number",
+            "description": "Share of total electricity from coal, percent."
+          },
+          {
+            "name": "nuclear_share",
+            "type": "number",
+            "description": "Share of total electricity from nuclear, percent."
+          },
+          {
+            "name": "wind_share",
+            "type": "number",
+            "description": "Share of total electricity from wind (transmission plus embedded), percent."
+          },
+          {
+            "name": "solar_share",
+            "type": "number",
+            "description": "Share of total electricity from small-scale solar, percent."
+          },
+          {
+            "name": "biomass_share",
+            "type": "number",
+            "description": "Share of total electricity from biomass (from November 2017), percent."
+          },
+          {
+            "name": "hydro_share",
+            "type": "number",
+            "description": "Share of total electricity from hydro, percent."
+          },
+          {
+            "name": "imports_share",
+            "type": "number",
+            "description": "Share of total electricity from net imports, percent."
+          },
+          {
+            "name": "carbon_intensity",
+            "type": "integer",
+            "description": "Average carbon intensity, grams of CO2 per kilowatt hour, weighted by output."
+          }
+        ],
+        "primaryKey": [
+          "year"
+        ]
+      }
+    },
+    {
+      "name": "daily",
+      "path": "data/daily.csv",
+      "title": "Electricity by source, by day",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Day (UTC)."
+          },
+          {
+            "name": "gas_gwh",
+            "type": "number",
+            "description": "Electricity from gas, gigawatt hours."
+          },
+          {
+            "name": "coal_gwh",
+            "type": "number",
+            "description": "Electricity from coal, gigawatt hours."
+          },
+          {
+            "name": "nuclear_gwh",
+            "type": "number",
+            "description": "Electricity from nuclear, gigawatt hours."
+          },
+          {
+            "name": "wind_gwh",
+            "type": "number",
+            "description": "Electricity from wind farms connected to the transmission network, gigawatt hours."
+          },
+          {
+            "name": "wind_embedded_gwh",
+            "type": "number",
+            "description": "Electricity from wind farms on local distribution networks (NESO estimate), gigawatt hours."
+          },
+          {
+            "name": "hydro_gwh",
+            "type": "number",
+            "description": "Electricity from hydro, gigawatt hours."
+          },
+          {
+            "name": "imports_gwh",
+            "type": "number",
+            "description": "Electricity from net imports through interconnectors, gigawatt hours."
+          },
+          {
+            "name": "biomass_gwh",
+            "type": "number",
+            "description": "Electricity from biomass (reported separately from November 2017; before then it is in other), gigawatt hours."
+          },
+          {
+            "name": "other_gwh",
+            "type": "number",
+            "description": "Electricity from other sources, including transmission-connected solar farms, batteries and, before November 2017, biomass, gigawatt hours."
+          },
+          {
+            "name": "solar_gwh",
+            "type": "number",
+            "description": "Electricity from small-scale solar on local networks (NESO estimate), gigawatt hours."
+          },
+          {
+            "name": "storage_gwh",
+            "type": "number",
+            "description": "Electricity from pumped storage, net, gigawatt hours."
+          },
+          {
+            "name": "total_gwh",
+            "type": "number",
+            "description": "Total electricity supplied (all sources above, including imports), gigawatt hours."
+          },
+          {
+            "name": "carbon_intensity",
+            "type": "integer",
+            "description": "Average carbon intensity, grams of CO2 per kilowatt hour, weighted by output (NESO's figure)."
+          },
+          {
+            "name": "half_hours",
+            "type": "integer",
+            "description": "Half-hours of data that day (48 for a full day; the latest day may be partial)."
+          }
+        ],
+        "primaryKey": [
+          "date"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "coal-gas-wind",
+      "title": "Coal has gone from Britain's grid and wind now beats gas",
+      "description": "Share of Great Britain's electricity from coal, gas and wind, percent, 2009 to 2025. Wind includes NESO's estimate for small wind farms; the total includes imports.",
+      "resourceName": "annual",
+      "specType": "plot",
+      "spec": {
+        "height": 340,
+        "marginLeft": 40,
+        "x": {
+          "tickFormat": "d",
+          "label": null
+        },
+        "y": {
+          "grid": true,
+          "domain": [
+            0,
+            50
+          ],
+          "label": "Share of electricity (%)"
+        },
+        "marks": [
+          {
+            "type": "line",
+            "x": "year",
+            "y": "coal_share",
+            "stroke": "#8b929d",
+            "strokeDasharray": "4,3"
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "gas_share",
+            "stroke": "#8b929d"
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "wind_share",
+            "stroke": "#111827",
+            "tip": true
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2012.3,
+                "v": 45,
+                "t": "Coal"
+              },
+              {
+                "year": 2010,
+                "v": 49.5,
+                "t": "Gas"
+              },
+              {
+                "year": 2021.5,
+                "v": 30.5,
+                "t": "Wind"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "t",
+            "fontSize": 11,
+            "textAnchor": "start"
+          }
+        ]
+      }
+    }
+  ]
+}
