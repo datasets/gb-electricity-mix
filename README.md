@@ -3,9 +3,9 @@ Where does Great Britain's electricity come from, and how fast has coal gone? Th
 ## What stands out
 
 - **Coal has gone.** It supplied 42% of Britain's electricity in 2012 and none in 2025: the last coal plant, Ratcliffe-on-Soar, closed in September 2024.
-- **Wind has overtaken gas.** Wind supplied 30% of electricity in 2025 against 27% from gas, after first beating gas in 2024; in 2009 it supplied about 1%.
+- **Wind has overtaken gas.** On NESO's measure of the grid, wind supplied 30% of electricity in 2025 against 27% from gas, after first beating gas in 2024; in 2009 it supplied about 1%. Counts for the whole UK that include industrial gas plants put gas still slightly ahead in 2024.
 - **The grid is much cleaner.** Each kilowatt hour produced about 460 grams of CO2 in 2009 and 130 in 2025, a fall of more than two-thirds.
-- **Imports matter more.** Net imports through undersea cables supplied 15% of electricity in 2025, against 2% in 2009.
+- **Imports matter more.** Imports through undersea cables supplied 15% of electricity in 2025, against 2% in 2009. NESO does not subtract exports; net of them, imports were nearer 10% in 2025.
 
 ## Data
 
@@ -16,7 +16,7 @@ NESO publishes the data every half-hour; that file, about 65 MB, is linked under
 
 ## Method and caveats
 
-NESO reports average output in megawatts for each half-hour; this dataset converts it to energy and adds it up by day and year (UTC). The total includes net imports, and shares are shares of that total, as NESO calculates them. Wind and solar on local distribution networks are NESO estimates. The solar column covers only those small installations: transmission-connected solar farms and batteries are counted in `other`, so solar's true share is somewhat higher. Biomass is reported separately only from November 2017; before then it is in `other`. NESO cleans and revises recent data. From March 2026 NESO's carbon intensity runs higher relative to the fuel mix than before (about 600 to 700 grams per kilowatt hour of gas output, against about 500), with no change in method announced, so compare 2026 values with care. After the last coal plant closed, a few days show tiny amounts of coal (under 1 GWh).
+NESO reports average output in megawatts for each half-hour; this dataset converts it to energy and adds it up by day and year (UTC). The total is NESO's generation figure: output from the transmission network, NESO's estimates for small wind and solar, and imports. NESO counts imports as flows into Great Britain and sets exports and pumping to zero rather than subtracting them, so the total is not demand. Shares are shares of that total, as NESO calculates them; government statistics for the whole UK use a different base and give different shares (coal about 39% in 2012, for example). Wind and solar on local distribution networks are NESO estimates. The solar column covers only those small installations: transmission-connected solar farms and batteries are counted in `other`, so solar's true share is somewhat higher. Biomass is reported separately only from November 2017; before then it is in `other`. NESO cleans and revises recent data. From March 2026 NESO's carbon intensity runs higher relative to the fuel mix than before (about 600 to 700 grams per kilowatt hour of gas output, against about 500), with no change in method announced; the gap narrows from November 2026. Compare 2026 values with care. After the last coal plant closed, a few days show tiny amounts of coal (under 1 GWh).
 
 ## Source and licence
 

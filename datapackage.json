@@ -1,7 +1,7 @@
 {
   "name": "gb-electricity-mix",
   "title": "Great Britain Electricity Generation Mix, Daily since 2009",
-  "description": "Coal made 42% of Great Britain's electricity in 2012 and none in 2025; wind, at 30%, has overtaken gas (27%) since 2024, and the carbon intensity of the grid has fallen from about 460 grams of CO2 per kilowatt hour in 2009 to 130. Daily and annual electricity by source for Great Britain since 2009, from the National Energy System Operator (NESO), updated weekly.",
+  "description": "Coal made 42% of Great Britain's electricity in 2012 and none in 2025; wind, at 30%, has overtaken gas (27%) since 2024 on NESO's measure, and the carbon intensity of the grid has fallen from about 460 grams of CO2 per kilowatt hour in 2009 to 130. Daily and annual electricity by source for Great Britain since 2009, from the National Energy System Operator (NESO), updated weekly.",
   "status": "monitored",
   "version": "2026.12.0",
   "keywords": [
@@ -103,7 +103,7 @@
           {
             "name": "imports_twh",
             "type": "number",
-            "description": "Electricity from net imports through interconnectors, terawatt hours."
+            "description": "Electricity from imports through undersea interconnectors (flows into Great Britain; exports are not subtracted), terawatt hours."
           },
           {
             "name": "biomass_twh",
@@ -123,12 +123,12 @@
           {
             "name": "storage_twh",
             "type": "number",
-            "description": "Electricity from pumped storage, net, terawatt hours."
+            "description": "Electricity from pumped storage output (pumping is counted as zero, not subtracted), terawatt hours."
           },
           {
             "name": "total_twh",
             "type": "number",
-            "description": "Total electricity supplied, including imports, terawatt hours."
+            "description": "Total of all sources (NESO's generation figure, including imports; exports and pumping not subtracted), terawatt hours."
           },
           {
             "name": "gas_share",
@@ -168,7 +168,7 @@
           {
             "name": "imports_share",
             "type": "number",
-            "description": "Share of total electricity from net imports, percent."
+            "description": "Share of total electricity from imports (exports not subtracted), percent."
           },
           {
             "name": "carbon_intensity",
@@ -228,7 +228,7 @@
           {
             "name": "imports_gwh",
             "type": "number",
-            "description": "Electricity from net imports through interconnectors, gigawatt hours."
+            "description": "Electricity from imports through undersea interconnectors (flows into Great Britain; exports are not subtracted), gigawatt hours."
           },
           {
             "name": "biomass_gwh",
@@ -248,12 +248,12 @@
           {
             "name": "storage_gwh",
             "type": "number",
-            "description": "Electricity from pumped storage, net, gigawatt hours."
+            "description": "Electricity from pumped storage output (pumping is counted as zero, not subtracted), gigawatt hours."
           },
           {
             "name": "total_gwh",
             "type": "number",
-            "description": "Total electricity supplied (all sources above, including imports), gigawatt hours."
+            "description": "Total of all sources above, NESO's generation figure: transmission output, estimated small wind and solar, and imports; exports and pumping are not subtracted, so it is not demand. Gigawatt hours."
           },
           {
             "name": "carbon_intensity",
@@ -329,8 +329,8 @@
                 "t": "Gas"
               },
               {
-                "year": 2021.5,
-                "v": 30.5,
+                "year": 2023.6,
+                "v": 33,
                 "t": "Wind"
               }
             ],
