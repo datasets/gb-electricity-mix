@@ -3,7 +3,7 @@ Where does Great Britain's electricity come from, and how fast has coal gone? Th
 ## What stands out
 
 - **Coal has gone.** It supplied 42% of Britain's electricity in 2012 and none in 2025: the last coal plant, Ratcliffe-on-Soar, closed in September 2024.
-- **Wind has overtaken gas.** On NESO's measure of the grid, wind supplied 30% of electricity in 2025 against 27% from gas, after first beating gas in 2024; in 2009 it supplied about 1%. Counts for the whole UK that include industrial gas plants put gas still slightly ahead in 2024.
+- **Wind has overtaken gas.** On NESO's measure of the grid, wind supplied 30% of electricity in 2025 against 27% from gas, after first beating gas in 2024; in 2009 it supplied about 1%. Government figures for the whole UK, which also count industrial gas plants and leave out imports, still had [gas ahead in 2025](https://assets.publishing.service.gov.uk/media/688a28656478525675739051/DUKES_2025_Chapter_5.pdf), at 32% against 29.5% for wind.
 - **The grid is much cleaner.** Each kilowatt hour produced about 460 grams of CO2 in 2009 and 130 in 2025, a fall of more than two-thirds.
 - **Imports matter more.** Imports through undersea cables supplied 15% of electricity in 2025, against 2% in 2009. NESO does not subtract exports; net of them, imports were nearer 10% in 2025.
 
